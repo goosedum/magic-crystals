@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors -->
+    <color name="purple_primary">#6C63FF</color>
+    <color name="purple_dark">#4A3680</color>
+    <color name="purple_light">#8B7FFF</color>
+    
+    <!-- Accent Colors -->
+    <color name="pink_accent">#FF6B9D</color>
+    <color name="pink_dark">#FF3838</color>
+    
+    <!-- Crystal Colors -->
+    <color name="crystal_purple">#A055FF</color>
+    <color name="crystal_blue">#00A8FF</color>
+    <color name="crystal_green">#2ED573</color>
+    <color name="crystal_yellow">#FFD700</color>
+    <color name="crystal_red">#FF3838</color>
+    <color name="crystal_white">#FFFFFF</color>
+    
+    <!-- UI Colors -->
+    <color name="background_primary">#F5F5F5</color>
+    <color name="background_secondary">#FFFFFF</color>
+    <color name="text_primary">#333333</color>
+    <color name="text_secondary">#999999</color>
+    <color name="text_hint">#CCCCCC</color>
+    
+    <!-- Common -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+</resources>

@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Design Document - MAGICAL CRYSTALS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #6C63FF;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: #6C63FF;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(108, 99, 255, 0.2);
+        }
+        
+        .subtitle {
+            color: #FF6B9D;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        
+        .version {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        
+        h2 {
+            color: #6C63FF;
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E0E0E0;
+        }
+        
+        h3 {
+            color: #FF6B9D;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            color: #8B7FFF;
+            font-size: 1.1em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .feature-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-left: 4px solid #6C63FF;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 20px;
+            border-left: 4px solid #f39c12;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .special-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-left: 4px solid #FF6B9D;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        
+        table th {
+            background: #6C63FF;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        table tr:hover {
+            background: #f0f0ff;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .mechanic {
+            background: #fff9e6;
+            padding: 15px;
+            border: 1px solid #ffd700;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        
+        .toc {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 30px 0;
+        }
+        
+        .toc h3 {
+            color: #333;
+            margin-top: 0;
+        }
+        
+        .toc ol {
+            margin-left: 20px;
+        }
+        
+        .toc li {
+            margin-bottom: 8px;
+        }
+        
+        .footer {
+            border-top: 2px solid #E0E0E0;
+            margin-top: 50px;
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+        }
+        
+        .page-break {
+            page-break-after: always;
+            margin: 40px 0;
+        }
+        
+        .color-palette {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .color-swatch {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            font-size: 0.8em;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🎮 MAGICAL CRYSTALS</h1>
+            <p class="subtitle">Енергія Кристалів</p>
+            <p class="version">Game Design Document | Версія 1.0 | Match-3 Puzzle Game</p>
+        </div>
+
+        <!-- TABLE OF CONTENTS -->
+        <div class="toc">
+            <h3>📋 Зміст документа</h3>
+            <ol>
+                <li><strong>Концепція та Візуальний стиль</strong>
+                    <ol>
+                        <li>Сеттинг</li>
+                        <li>Концепція гри</li>
+                        <li>Елементи (Фішки)</li>
+                        <li>Візуальний стиль та Палітра</li>
+                        <li>Ефекти та Анімація</li>
+                    </ol>
+                </li>
+                <li><strong>Базові ігрові механіки</strong>
+                    <ol>
+                        <li>Логіка матчингу</li>
+                        <li>Спеціальні фішки та бонуси</li>
+                        <li>Взаємодія спеціальних елементів</li>
+                    </ol>
+                </li>
+                <li><strong>Дизайн рівнів та перешкоди</strong>
+                    <ol>
+                        <li>Типи рівнів і умови перемоги</li>
+                        <li>Системи обмеження (ходи/час)</li>
+                        <li>Типи перешкод</li>
+                    </ol>
+                </li>
+                <li><strong>Мета-гра та Економіка</strong>
+                    <ol>
+                        <li>Система прогресії</li>
+                        <li>Економіка та валюта</li>
+                        <li>Система енергії/життя</li>
+                        <li>Бустери</li>
+                    </ol>
+                </li>
+                <li><strong>Технічні рекомендації</strong>
+                    <ol>
+                        <li>Архітектура</li>
+                        <li>Структури даних</li>
+                        <li>Design Patterns</li>
+                    </ol>
+                </li>
+            </ol>
+        </div>
+
+        <!-- РАЗДЕЛ 1: КОНЦЕПЦИЯ И ВИЗУАЛЬНЫЙ СТИЛЬ -->
+        <div class="section">
+            <h2>1. 🎨 Концепція та Візуальний стиль</h2>
+
+            <h3>1.1 Сеттинг і Світ</h3>
+            <p>
+                <strong>MAGICAL CRYSTALS</strong> — це Match-3 головоломка, де дія відбувається у чарівному царстві 
+                Crysralina. Легенда розповідає, що стародавня магічна енергія завжди зберігалася в кристалах. 
+                Невідома темна сила розколола їх на шматки, розпорошивши по цілому світу.
+            </p>
+            <p>
+                Гравець — це <strong>Хранитель Кристалів</strong>, якому доручено відновити священні артефакти, 
+                подорожуючи через різні землі (Ліс Емеральда, Безодню Сапфіра, Вулкан Рубіна тощо) та активуючи 
+                магічну енергію шляхом складання гармонійних комбінацій кристалів.
+            </p>
+
+            <h3>1.2 Концепція гри</h3>
+            <div class="feature-box">
+                <strong>Основна ідея:</strong> Комбінуй кристали, звільняй магічну енергію, долай перешкоди та збирай 
+                цілі кожного рівня, щоб відновити світ Crystallina.
+            </div>
+
+            <h3>1.3 Елементи гри (Фішки)</h3>
+            <p>На ігровому полі використовуються <strong>6 основних типів кристалів</strong>:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Тип</th>
+                        <th>Назва</th>
+                        <th>Колір</th>
+                        <th>Символ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Аметист</td>
+                        <td>Purple Crystal</td>
+                        <td>#A055FF</td>
+                        <td>♦</td>
+                    </tr>
+                    <tr>
+                        <td>Сапфір</td>
+                        <td>Blue Crystal</td>
+                        <td>#00A8FF</td>
+                        <td>■</td>
+                    </tr>
+                    <tr>
+                        <td>Смарагд</td>
+                        <td>Green Crystal</td>
+                        <td>#2ED573</td>
+                        <td>●</td>
+                    </tr>
+                    <tr>
+                        <td>Топаз</td>
+                        <td>Yellow Crystal</td>
+                        <td>#FFD700</td>
+                        <td>▲</td>
+                    </tr>
+                    <tr>
+                        <td>Рубін</td>
+                        <td>Red Crystal</td>
+                        <td>#FF3838</td>
+                        <td>❤</td>
+                    </tr>
+                    <tr>
+                        <td>珍珠 (Білий)</td>
+                        <td>White Crystal</td>
+                        <td>#FFFFFF</td>
+                        <td>✦</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>1.4 Візуальний стиль та Кольорова палітра</h3>
+            
+            <p><strong>Загальна естетика:</strong>FantasyRPG + Casual Puzzle</p>
+            <p>Яскраві, чарівні кольори з ефектом світіння та магії.</p>
+
+            <h4>Основна палітра:</h4>
+            <div class="color-palette">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #6C63FF 0%, #8B7FFF 100%);">
+                    Primary<br>#6C63FF
+                </div>
+                <div class="color-swatch" style="background: linear-gradient(135deg, #FF6B9D 0%, #FF85B3 100%);">
+                    Accent<br>#FF6B9D
+                </div>
+                <div class="color-swatch" style="background: linear-gradient(135deg, #2ED573 0%, #4ECCA3 100%);">
+                    Success<br>#2ED573
+                </div>
+                <div class="color-swatch" style="background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);">
+                    Warning<br>#FFD700
+                </div>
+                <div class="color-swatch" style="background: linear-gradient(135deg, #FF3838 0%, #FF5C5C 100%);">
+                    Danger<br>#FF3838
+                </div>
+                <div class="color-swatch" style="background: linear-gradient(135deg, #0FBDFF 0%, #00D9FF 100%);">
+                    Light<br>#0FBDFF
+                </div>
+            </div>
+
+            <h4>Background:</h4>
+            <ul>
+                <li><strong>Menu:</strong> Темно-фіолетовий градієнт (#2C1B4E → #4A3680) з анімованими частинками магії</li>
+                <li><strong>Game Board:</strong> Світло-блакитний градієнт (#E8F4F8 → #C5E9FF) з текстурою дерева/каменю</li>
+                <li><strong>Поле:</strong> Скляна сітка з тонкими линіями, що світяться</li>
+            </ul>
+
+            <h3>1.5 VFX та Анімація</h3>
+            
+            <div class="special-box">
+                <strong>Ефект знищення кристалів:</strong>
+                <ul>
+                    <li><strong>Base Match (3):</strong> Масштабування + Fade Out + Blast Particle Effect (3-4 частинки)</li>
+                    <li><strong>4-Match (Line):</strong> Горизонтальний/вертикальний вибух, всі елементи у лінії світяться і розвалюються</li>
+                    <li><strong>4-Match (Square):</strong> Радіальний вибух з центру, 360° частинки, вибух звуку</li>
+                    <li><strong>5+ Match:</strong> Величезний вибух, весь екран світить, 2-3 вторинних вибухи</li>
+                    <li><strong>Special + Special:</strong> Комбо-вибух, хвиля магічної енергії розповсюджується по полю</li>
+                </ul>
+            </div>
+
+            <h4>Деталі анімацій:</h4>
+            <ul>
+                <li><strong>Трривість анімацій:</strong> 200-300ms для базового матчу, до 1000ms для комбо</li>
+                <li><strong>Звуки:</strong> Кристальний дзвін для базового матчу, епічна музика для комбо</li>
+                <li><strong>Частинки:</strong> Світлячки, спарки, магічна пилюка з градієнтними кольорами</li>
+                <li><strong>Bounce:</strong> Елементи при падінні мають еластичні анімації (ease-out квадратичного типу)</li>
+            </ul>
+        </div>
+
+        <!-- РАЗДЕЛ 2: БАЗОВЫЕ МЕХАНИКИ -->
+        <div class="section">
+            <h2>2. ⚙️ Базові ігрові механіки</h2>
+
+            <h3>2.1 Логіка матчингу</h3>
+
+            <div class="mechanic">
+                <strong>Базовий матч (3 елементи):</strong>
+                <ul>
+                    <li>Гравець <strong>тягне</strong> один кристал до сусіднього (вгору/вниз/вліво/вправо)</li>
+                    <li>Якщо після обміну утворилися 3+ однакові елементи у <strong>рядку або стовпці</strong> → <strong>MATCH</strong></li>
+                    <li>Перевірка проходить по всьому полю за один ход</li>
+                    <li>Знищені елементи видаляються, верхні елементи падають вниз, нові елементи генеруються зверху</li>
+                    <li>Гравець отримує очки: 100 × кількість знищених елементів</li>
+                </ul>
+            </div>
+
+            <div class="mechanic">
+                <strong>4-Match (один рядок або квадрат):</strong>
+                <ul>
+                    <li><strong>Лінійно (4 в ряд горизонтально):</strong> Генерується спеціальна фішка "Line Booster" 
+                        (кристал із стрілкою). При активації знищує всю лінію в цьому напрямку.</li>
+                    <li><strong>Лінійно (4 в стовпці вертикально):</strong> Генерується "Vertical Line Booster" 
+                        (той же ефект, але у вертикальному напрямку).</li>
+                    <li><strong>2×2 квадрат:</strong> Генерується "Bomb Booster" 
+                        (кристал із символом бомби ✸). При активації знищує 3×3 область навколо нього.</li>
+                    <li><strong>Очки:</strong> 150 × кількість знищених елементів</li>
+                </ul>
+            </div>
+
+            <div class="mechanic">
+                <strong>5+ Match (букви T, L або просто 5+ в ряд):</strong>
+                <ul>
+                    <li><strong>5 в ряд прямо:</strong> Генерується "Rainbow Booster" 
+                        (спектральний кристал ⧬). При активації знищує ВСІ кристали ОДНОГО кольору на полі.</li>
+                    <li><strong>T-подібна форма або L-подібна форма:</strong> Генерується "Mega Bomb" 
+                        (прикрашена бомба ✶). При активації знищує 5×5 область.</li>
+                    <li><strong>Очки:</strong> 250 × кількість знищених елементів</li>
+                </ul>
+            </div>
+
+            <h3>2.2 Спеціальні фішки та бонуси</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Назва</th>
+                        <th>Умова створення</th>
+                        <th>Активація</th>
+                        <th>Ефект</th>
+                        <th>Очки</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Line Booster</strong><br>➜ (стрілка)</td>
+                        <td>4 в ряд (горизонтально або вертикально)</td>
+                        <td>Матч із цим елементом або інший бонус</td>
+                        <td>Знищує всю горизонтальну/вертикальну лінію</td>
+                        <td>+150</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bomb Booster</strong><br>✸ (бомба)</td>
+                        <td>4 елементи у квадраті 2×2</td>
+                        <td>Матч або комбо</td>
+                        <td>Вибух 3×3 області</td>
+                        <td>+200</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rainbow Booster</strong><br>⧬ (веселка)</td>
+                        <td>5 елементів у прямому рядку</td>
+                        <td>Матч із цим або інший бонус</td>
+                        <td>Знищує ВСІ кристали одного обраного кольору</td>
+                        <td>+300</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mega Bomb</strong><br>✶ (мега-бомба)</td>
+                        <td>5+ елементів Т/L-форма</td>
+                        <td>Будь-яка активація</td>
+                        <td>Вибух 5×5 області</td>
+                        <td>+350</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>2.3 Взаємодія спеціальних елементів (Combo System)</h3>
+
+            <div class="feature-box">
+                <strong>Cascade / Chain Reaction:</strong>
+                <p>Коли бонус знищує елементи, верхні падають, утворюючи нові матчи автоматично. 
+                Кожен новий матч + 20% до множника очок (1.0x → 1.2x → 1.44x → 1.73x...).</p>
+            </div>
+
+            <div class="feature-box">
+                <strong>Special + Special взаємодія:</strong>
+                <ul>
+                    <li><strong>Line + Line:</strong> Горизонтальна лінія знищує вертикальну → 3×3 вибух у центральній точці</li>
+                    <li><strong>Bomb + Bomb:</strong> Обидві активуються → 5×5 вибух від кожної</li>
+                    <li><strong>Rainbow + Rainbow:</strong> Знищує ВСІ кристали на полі (100% очищення)</li>
+                    <li><strong>Line + Bomb:</strong> Найпотужніший ефект → 7×7 вибух + весь рядок/стовпець також</li>
+                    <li><strong>Rainbow + Bomb:</strong> Знищує всі елементи певного кольору, потім викликає 5×5 вибух від бомби</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠ Правило:</strong> Спеціальні фішки НЕ утворюють матч самостійно! 
+                Вони генеруються ПОСЛЕ знищення елементів, які задовольняють умови.
+            </div>
+        </div>
+
+        <!-- РАЗДЕЛ 3: ДИЗАЙН УРОВНЕЙ -->
+        <div class="section">
+            <h2>3. 🏆 Дизайн рівнів та перешкоди</h2>
+
+            <h3>3.1 Типи рівнів і умови перемоги</h3>
+
+            <h4>Тип 1: "Collect-Based" (Збір цілей)</h4>
+            <div class="mechanic">
+                <strong>Умова перемоги:</strong> Зібрати певну кількість конкретних елементів або очок.
+                <ul>
+                    <li>Приклад: "Зібери 30 червоних кристалів", "Набери 5000 очок"</li>
+                    <li>Елементи, що падають у спеціальну зону внизу, рахуються як зібрані</li>
+                    <li>Складність: Середня (мішень легко зрозуміти)</li>
+                </ul>
+            </div>
+
+            <h4>Тип 2: "Obstacle Clearing" (Очищення перешкод)</h4>
+            <div class="mechanic">
+                <strong>Умова перемоги:</strong> Знищити всі перешкоди на полі (льод, ланцюги, камені).
+                <ul>
+                    <li>Приклад: "Розбий 12 льодяних блоків", "Звільни 8 кристалів з ланцюгів"</li>
+                    <li>Перешкоди видаляються після спеціальних матчів біля них</li>
+                    <li>Складність: Висока (потребує планування)</li>
+                </ul>
+            </div>
+
+            <h4>Тип 3: "Timed Mode" (Проти часу)</h4>
+            <div class="mechanic">
+                <strong>Умова перемоги:</strong> Набрати максимум очок за обмежений час.
+                <ul>
+                    <li>Таймер: 60-120 секунд</li>
+                    <li>Гравець не має обмеження на ходи, але час біжить</li>
+                    <li>Складність: Висока (стрес і швидкість)</li>
+                </ul>
+            </div>
+
+            <h4>Тип 4: "Ingredient Mode" (Доставка інгредієнтів)</h4>
+            <div class="mechanic">
+                <strong>Умова перемоги:</strong> Опустити спеціальні елементи вниз поля.
+                <ul>
+                    <li>Приклад: "Опусти 5 золотих мішків в ящик внизу", "Вивези 3 зачарованих книги"</li>
+                    <li>Спеціальні елементи находятся на полі, при матчах біля них вони падають вниз</li>
+                    <li>Складність: Висока (потребує стратегії)</li>
+                </ul>
+            </div>
+
+            <h3>3.2 Системи обмеження (Constraints)</h3>
+
+            <h4>Обмеження за кількістю ходів:</h4>
+            <ul>
+                <li><strong>Легкі рівні (1-10):</strong> 25-35 ходів</li>
+                <li><strong>Середні рівні (11-30):</strong> 15-25 ходів</li>
+                <li><strong>Складні рівні (31+):</strong> 10-15 ходів</li>
+                <li>При кожному ході лічильник зменшується на 1</li>
+                <li>Якщо ходи закінчилися, а ціль не досягнута → GAME OVER</li>
+            </ul>
+
+            <h4>Обмеження за часом:</h4>
+            <ul>
+                <li><strong>Тайм-мод рівні:</strong> 60-120 сек</li>
+                <li>Секунди відлічуються у реальному часі</li>
+                <li>При закінченні часу → результат фіксується</li>
+            </ul>
+
+            <h3>3.3 Типи перешкод на ігровому полі</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Перешкода</th>
+                        <th>Зовнішній вигляд</th>
+                        <th>Механіка</th>
+                        <th>Способи знищення</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ice Block</strong><br>(Льодяний блок)</td>
+                        <td>Напівпрозорий синій блок ❄</td>
+                        <td>Блокує падіння. Кристали не можуть через нього впасти. При матчі біля льоду 
+                        блок покривається тонким шаром льоду (Stage 1-3)</td>
+                        <td>Спеціальний матч прямо біля льоду знищує його за 1 удар. Bomb/Line/Rainbow знищує за 1 удар</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Chain</strong><br>(Ланцюг)</td>
+                        <td>Золотий ланцюг, що огортає кристал ⛓</td>
+                        <td>Кристал з ланцюгом не може бути переміщений. Матч із ним розриває 1 кільце ланцюга</td>
+                        <td>2 матчі поруч = звільнення. Або Bomb/Line знищують відразу</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stone Block</strong><br>(Кам'яний блок)</td>
+                        <td>Сірий каменистий блок ⬛</td>
+                        <td>НЕ може бути переміщений або знищений ходом гравця. Займає постійну позицію</td>
+                        <td>Bomb/Mega Bomb знищує. Або необхідно розбити 4 блоки вибухом 5×5</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Jelly Layer</strong><br>(Желатинова оболонка)</td>
+                        <td>Прозорий жовтий шар навколо кристала</td>
+                        <td>Кристал закритий желатиною. При матчі із ним желатина видаляється (Stage 1-2)</td>
+                        <td>3 матчи біля желатини = видалення. Спеціальні бонуси видаляють за 1 удар</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Прогресія складності:</h4>
+            <ul>
+                <li><strong>Рівні 1-5:</strong> Без перешкод, базовий матчинг</li>
+                <li><strong>Рівні 6-15:</strong> Льод + ланцюги (поодинці)</li>
+                <li><strong>Рівні 16-30:</strong> Комбіновані перешкоди (льод + ланцюг одночасно)</li>
+                <li><strong>Рівні 31+:</strong> Камені, желатина, всі перешкоди одночасно</li>
+            </ul>
+        </div>
+
+        <!-- РАЗДЕЛ 4: META-GAME -->
+        <div class="section">
+            <h2>4. 🎯 Мета-гра та Економіка</h2>
+
+            <h3>4.1 Система прогресії</h3>
+
+            <h4>Карта світу:</h4>
+            <ul>
+                <li><strong>Структура:</strong> Лінійна карта з 7 глав по 8-12 рівнів кожна</li>
+                <li><strong>Всього рівнів:</strong> ~60 рівнів</li>
+                <li><strong>Розблокування:</strong> Рівні розблокуються послідовно (спочатку 1-1, потім 1-2 і т.д.)</li>
+                <li><strong>Глави:</strong>
+                    <ol>
+                        <li>Ліс Смарагда (Зелені кристали)</li>
+                        <li>Печера Сапфіра (Сині кристали)</li>
+                        <li>Вулкан Рубіна (Червоні кристали)</li>
+                        <li>Башта Топаза (Жовті кристали)</li>
+                        <li>Святилище Аметисту (Фіолетові кристали)</li>
+                        <li>Врата білих кристалів (Всі кольори)</li>
+                        <li>Енергія кристалів - Фінал (Експертні рівні)</li>
+                    </ol>
+                </li>
+            </ul>
+
+            <h4>Зірки та рейтинги:</h4>
+            <div class="feature-box">
+                <strong>3-зіркова система:</strong>
+                <ul>
+                    <li><strong>1 зірка:</strong> Мета досягнута (75% від цілі)</li>
+                    <li><strong>2 зірки:</strong> Добрий результат (90% від цілі)</li>
+                    <li><strong>3 зірки:</strong> Відмінний результат (100%+ від цілі)</li>
+                </ul>
+                Зірки впливають на отримання винагород, але рівень можна пройти з 1 зіркою.
+            </div>
+
+            <h3>4.2 Економіка та Валюта</h3>
+
+            <h4>Типи валюти:</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Валюта</th>
+                        <th>Символ</th>
+                        <th>Як отримати</th>
+                        <th>Використання</th>
+                        <th>Можна купити за гроші?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Coins</strong><br>(Монети)</td>
+                        <td>💰</td>
+                        <td>Матчи, рівні, щоденні завдання</td>
+                        <td>Бустери, відновлення енергії</td>
+                        <td>❌ Ні (тільки за реальні гроші у преміум пакетах)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gems</strong><br>(Самоцвіти)</td>
+                        <td>💎</td>
+                        <td>Рідко в рівнях, щоденні реквізити</td>
+                        <td>Преміум бустери, відновлення енергії (швидко), преміум контент</td>
+                        <td>✅ Так (основна монетизація)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Experience</strong><br>(Досвід)</td>
+                        <td>⭐</td>
+                        <td>Кожен пройдений рівень</td>
+                        <td>Підвищення рівня гравця (розблокування нових історій/рівнів)</td>
+                        <td>❌ Ні</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>4.3 Система енергії / Життя</h3>
+
+            <div class="special-box">
+                <strong>Hearts (Серця):</strong>
+                <ul>
+                    <li><strong>Стартово:</strong> 5 сердець</li>
+                    <li><strong>При програші:</strong> 1 серце витрачається</li>
+                    <li><strong>Відновлення:</strong> 1 серце = 15 хвилин (або всі 5 за 1 годину 15 хвилин)</li>
+                    <li><strong>Можна купити:</strong> 5 сердець за 50 Gems (короткий шлях) або чекати відновлення</li>
+                    <li><strong>Щоденне відновлення:</strong> О 00:00 по місцевому часу у гравця</li>
+                </ul>
+            </div>
+
+            <h3>4.4 Бустери (Вспомогательные предметы)</h3>
+
+            <h4>Бустери ДО рівня (Pre-Game Boosters):</h4>
+            <p>Гравець купує бустери перед стартом рівня (або відмовляється).</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Бустер</th>
+                        <th>Ефект</th>
+                        <th>Вартість</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Extra Moves</strong><br>+3 / +5 ходів</td>
+                        <td>Додає 3 або 5 ходів до ліміту</td>
+                        <td>40 / 60 Coins</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Extra Time</strong><br>+30 сек</td>
+                        <td>У тайм-модах додає 30 сек</td>
+                        <td>50 Coins</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pre-Game Blast</strong><br>Стартовий вибух</td>
+                        <td>4-5 випадкових елементів заходу 1-2 рази на початку (утворюють комбо)</td>
+                        <td>100 Coins / 25 Gems</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lucky Matches</strong><br>Удача</td>
+                        <td>Збільшує шанс появи спеціальних бонусів на 30%</td>
+                        <td>75 Coins / 20 Gems</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Бустери ПІД час рівня (In-Game Boosters):</h4>
+            <p>Гравець купує під час гри (якщо програє або робить останній хід).</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Бустер</th>
+                        <th>Ефект</th>
+                        <th>Вартість</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Hammer</strong><br>🔨 Молоток</td>
+                        <td>Знищити 1 довільний елемент на полі (один раз)</td>
+                        <td>50 Coins</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Shuffle</strong><br>🔀 Перемішування</td>
+                        <td>Переасортувати всі елементи на полі випадково</td>
+                        <td>75 Coins</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bomb Generator</strong><br>💣 Генератор бомб</td>
+                        <td>Трансформувати 3 випадкових елементи на Bombs</td>
+                        <td>100 Coins / 30 Gems</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Extra Moves</strong><br>+3 ходи</td>
+                        <td>Додатково 3 ходи (можна купити кілька разів)</td>
+                        <td>60 Coins / 15 Gems</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- РАЗДЕЛ 5: ТЕХНИЧЕСКИЕ РЕКОМЕНДАЦИИ -->
+        <div class="section">
+            <h2>5. 💻 Технічні рекомендації для реалізації</h2>
+
+            <h3>5.1 Архітектура проекту</h3>
+
+            <p><strong>Мова розробки:</strong> Java / Kotlin (Android)</p>
+            <p><strong>Game Framework:</strong> LibGDX або Unity (рекомендується для простоти)</p>
+
+            <h4>Структура проекту:</h4>
+            <div class="code-block">
+project/
+├── core/
+│   ├── GameEngine.kt          # Основна логіка гри
+│   ├── BoardManager.kt        # Управління дошкою
+│   ├── MatchFinder.kt         # Пошук матчів
+│   ├── PhysicsEngine.kt       # Падіння елементів
+│   ├── EffectsManager.kt      # VFX та звуки
+│   └── LevelData.kt           # Дані рівнів
+├── ui/
+│   ├── GameScreen.kt          # Екран гри
+│   ├── MenuScreen.kt          # Головне меню
+│   ├── LevelSelect.kt         # Вибір рівня
+│   └── HUD.kt                 # Інтерфейс під час гри
+├── data/
+│   ├── PlayerData.kt          # Зберігання гравця
+│   ├── LevelManager.kt        # Управління рівнями
+│   └── SaveManager.kt         # Системи збереження
+└── assets/
+    ├── sprites/
+    ├── sounds/
+    └── levels.json            # Дані рівнів (JSON)
+            </div>
+
+            <h3>5.2 Структури даних</h3>
+
+            <h4>Ігрова дошка (Board):</h4>
+            <div class="code-block">
+class GameBoard(width: Int, height: Int) {
+    // 2D масив кристалів
+    var grid: Array&lt;Array&lt;Crystal?&gt;&gt; = Array(height) { 
+        Array(width) { null } 
+    }
+    
+    data class Crystal(
+        val type: CrystalType,      // PURPLE, BLUE, GREEN, YELLOW, RED, WHITE
+        var isSpecial: SpecialType? = null,  // BOMB, LINE, RAINBOW, MEGA
+        var chains: Int = 0,        // Для ланцюгів
+        var iceLayer: Int = 0,      // Для льоду (0-3)
+        var isStone: Boolean = false
+    )
+    
+    enum class CrystalType {
+        PURPLE, BLUE, GREEN, YELLOW, RED, WHITE
+    }
+    
+    enum class SpecialType {
+        LINE, BOMB, RAINBOW, MEGA_BOMB
+    }
+}
+            </div>
+
+            <h4>Система фізики (Physics):</h4>
+            <div class="code-block">
+class PhysicsEngine(board: GameBoard) {
+    
+    fun applyGravity(): Boolean {
+        // Повертає true, якщо щось падало (для анімацій)
+        var hasMoved = false
+        
+        for (col in 0 until board.width) {
+            var writePos = board.height - 1
+            
+            for (row in board.height - 1 downTo 0) {
+                if (board.grid[row][col] != null) {
+                    if (row != writePos) {
+                        board.grid[writePos][col] = board.grid[row][col]
+                        board.grid[row][col] = null
+                        hasMoved = true
+                    }
+                    writePos--
+                }
+            }
+            
+            // Генерація нових елементів зверху
+            for (row in 0 until writePos + 1) {
+                board.grid[row][col] = Crystal(randomType())
+            }
+        }
+        
+        return hasMoved
+    }
+}
+            </div>
+
+            <h4>Пошук матчів (Match Finding):</h4>
+            <div class="code-block">
+class MatchFinder(board: GameBoard) {
+    
+    data class Match(
+        val cells: List&lt;Pair&lt;Int, Int&gt;&gt;,  // позиції (row, col)
+        val type: CrystalType,
+        val length: Int
+    )
+    
+    fun findAllMatches(): List&lt;Match&gt; {
+        val matches = mutableListOf&lt;Match&gt;()
+        
+        // Пошук горизонтальних матчів
+        for (row in 0 until board.height) {
+            var col = 0
+            while (col < board.width) {
+                val matchLength = countConsecutive(row, col, 1, 0)
+                if (matchLength >= 3) {
+                    val cells = (col until col + matchLength).map { Pair(row, it) }
+                    matches.add(Match(cells, board.grid[row][col]!!.type, matchLength))
+                    col += matchLength
+                } else {
+                    col++
+                }
+            }
+        }
+        
+        // Пошук вертикальних матчів (аналогічно)
+        // ... (аналогічний код для вертикалі)
+        
+        return matches
+    }
+    
+    private fun countConsecutive(row: Int, col: Int, dRow: Int, dCol: Int): Int {
+        val crystal = board.grid[row][col] ?: return 0
+        var count = 1
+        var r = row + dRow
+        var c = col + dCol
+        
+        while (r in 0 until board.height && c in 0 until board.width) {
+            if (board.grid[r][c]?.type == crystal.type && 
+                board.grid[r][c]?.isSpecial == null) {
+                count++
+                r += dRow
+                c += dCol
+            } else {
+                break
+            }
+        }
+        
+        return count
+    }
+}
+            </div>
+
+            <h3>5.3 Design Patterns</h3>
+
+            <h4>1. State Pattern (для станів гри):</h4>
+            <div class="code-block">
+sealed class GameState {
+    object Playing : GameState()
+    object WaitingForInput : GameState()
+    object AnimatingMatches : GameState()
+    object CheckingMatches : GameState()
+    object GameOver : GameState()
+    object GameWon : GameState()
+}
+
+class GameEngine {
+    private var state: GameState = GameState.WaitingForInput
+    
+    fun update(deltaTime: Float) {
+        when (state) {
+            is GameState.Playing -> handlePlayerInput()
+            is GameState.AnimatingMatches -> updateAnimations(deltaTime)
+            is GameState.CheckingMatches -> processMatches()
+            // ...
+        }
+    }
+}
+            </div>
+
+            <h4>2. Observer Pattern (для UI оновлень):</h4>
+            <div class="code-block">
+interface GameListener {
+    fun onScoreChanged(score: Int)
+    fun onMovesLeft(moves: Int)
+    fun onMatchFound(cellsCount: Int)
+    fun onGameOver(won: Boolean)
+}
+
+class GameEngine {
+    private val listeners = mutableListOf&lt;GameListener&gt;()
+    
+    fun addListener(listener: GameListener) {
+        listeners.add(listener)
+    }
+    
+    private fun notifyScoreChanged(score: Int) {
+        listeners.forEach { it.onScoreChanged(score) }
+    }
+}
+            </div>
+
+            <h4>3. Factory Pattern (для створення рівнів):</h4>
+            <div class="code-block">
+object LevelFactory {
+    fun createLevel(levelNumber: Int): Level {
+        val data = LevelDataManager.getLevelData(levelNumber)
+        
+        return Level(
+            width = data.boardWidth,
+            height = data.boardHeight,
+            goalType = data.goalType,
+            goalValue = data.goalValue,
+            maxMoves = data.maxMoves,
+            obstacles = parseObstacles(data.obstacleData)
+        )
+    }
+}
+            </div>
+
+            <h4>4. Object Pool (для частинок VFX):</h4>
+            <div class="code-block">
+class ParticlePool(initialSize: Int = 100) {
+    private val available = Queue&lt;Particle&gt;()
+    private val inUse = mutableListOf&lt;Particle&gt;()
+    
+    init {
+        repeat(initialSize) {
+            available.add(Particle())
+        }
+    }
+    
+    fun obtain(): Particle {
+        return if (available.isNotEmpty()) {
+            available.poll().also { inUse.add(it) }
+        } else {
+            Particle().also { inUse.add(it) }
+        }
+    }
+    
+    fun release(particle: Particle) {
+        inUse.remove(particle)
+        available.add(particle.reset())
+    }
+    
+    fun update(deltaTime: Float) {
+        inUse.removeAll { particle ->
+            particle.update(deltaTime)
+            particle.isDead
+        }
+    }
+}
+            </div>
+
+            <h3>5.4 Алгоритм ходу гры (Game Loop)</h3>
+
+            <div class="code-block">
+fun gameLoop() {
+    // 1. Отримання вводу користувача
+    val selectedCell = input.getSelectedCell()
+    val targetCell = input.getTargetCell()
+    
+    if (selectedCell != null && targetCell != null && canSwap()) {
+        // 2. Обмін елементів
+        board.swap(selectedCell, targetCell)
+        state = GameState.AnimatingMatches
+        
+        // 3. Пошук матчів
+        val matches = matchFinder.findAllMatches()
+        
+        if (matches.isNotEmpty()) {
+            // 4. Видалення матчів
+            matches.forEach { match ->
+                match.cells.forEach { board.grid[it.first][it.second] = null }
+                
+                // Генерація спеціальних бонусів
+                val boosterType = determineBoosterType(match.length)
+                if (boosterType != null) {
+                    createBooster(match, boosterType)
+                }
+            }
+            
+            // 5. Применение гравитации
+            while (physics.applyGravity()) {
+                delay(200ms) // Анимація падіння
+            }
+            
+            // 6. Рекурсивно проверяем новые матчи (cascades)
+            while (matchFinder.findAllMatches().isNotEmpty()) {
+                // Повтор кроків 4-5
+            }
+        } else {
+            // Невалідний хід - повернути обмін
+            board.swap(selectedCell, targetCell)
+        }
+        
+        movesLeft--
+        
+        if (checkWinCondition()) {
+            state = GameState.GameWon
+        } else if (movesLeft <= 0) {
+            state = GameState.GameOver
+        } else {
+            state = GameState.WaitingForInput
+        }
+    }
+}
+            </div>
+
+            <h3>5.5 Рекомендації для оптимізації</h3>
+
+            <ul>
+                <li><strong>Кешування матчів:</strong> Перевіряй матчі тільки у змінених колонах/рядках після падіння</li>
+                <li><strong>Dirty Flag система:</strong> Позначай тільки змінені клітинки для перерендерування</li>
+                <li><strong>Object Pooling:</strong> Переиспользуй об'єкти вместо постійного виділення пам'яті</li>
+                <li><strong>Multithreading:</strong> Фізика та пошук матчів у фоновому потоці</li>
+                <li><strong>Atlas Sprites:</strong> Об'єднай всі спрайти в 1-2 атласи для зменшення батареї</li>
+                <li><strong>Sound Pooling:</strong> Переиспользуй звукові ресурси (не більш 4-5 одночасно)</li>
+            </ul>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>Game Design Document — MAGICAL CRYSTALS | Версія 1.0 | Дата: 17.04.2026</p>
+            <p>Документ створений для внутрішнього використання. Усі права захищені.</p>
+        </div>
+    </div>
+</body>
+</html>

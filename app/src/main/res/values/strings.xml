@@ -1,0 +1,79 @@
+<resources>
+    <!-- General -->
+    <string name="app_name">Магічні Кристали</string>
+    <string name="app_name_magic">МАГІЧНІ</string>
+    <string name="app_name_crystals">КРИСТАЛИ</string>
+    <string name="app_desc">Енергія Кристалів</string>
+    <string name="back">Назад</string>
+    <string name="level">Рівень %1$d</string>
+    <string name="version">Версія: 1.0.0</string>
+    <string name="copyright">© 2026 Crystal Game Studio</string>
+
+    <!-- Main Menu -->
+    <string name="menu_play">ГРАТИ</string>
+    <string name="menu_shop">МАГАЗИН</string>
+    <string name="menu_profile">ПРОФІЛЬ</string>
+    <string name="menu_leaderboard">ТАБЛИЦЯ ЛІДЕРІВ</string>
+
+    <!-- Settings -->
+    <string name="settings_title">⚙️ НАЛАШТУВАННЯ</string>
+    <string name="settings_sound_music_title">🔊 Звук та музика</string>
+    <string name="settings_sound_effects">Звукові ефекти</string>
+    <string name="settings_music">Фонова музика</string>
+    <string name="settings_vibration">Вібрація</string>
+    <string name="settings_graphics_title">🎨 Графіка</string>
+    <string name="settings_graphics_quality">Якість графіки</string>
+    <string name="settings_graphics_low">Низька</string>
+    <string name="settings_graphics_medium">Середня</string>
+    <string name="settings_graphics_high">Висока</string>
+    <string name="settings_language_title">🌐 Мова</string>
+    <string name="settings_about_title">ℹ️ Про додаток</string>
+
+    <!-- Shop -->
+    <string name="shop_title">🛒 МАГАЗИН</string>
+    <string name="shop_boosters">⚡ Бустери</string>
+    <string name="shop_hearts">❤️ Серця</string>
+    <string name="shop_restore_hearts">❤️ Відновити серця</string>
+    <string name="shop_plus_5_hearts">+5 сердець</string>
+    <string name="shop_owned">В наявності: %1$d</string>
+    <string name="shop_booster_bought">Бустер придбаний! 🎉</string>
+    <string name="shop_not_enough_coins">Недостатньо монет! 💰</string>
+    <string name="shop_hearts_restored">Серця відновлені! ❤️</string>
+    <string name="shop_not_enough_gems">Недостатньо самоцвітів! 💎</string>
+
+    <!-- Leaderboard -->
+    <string name="leaderboard_title">🏆 ТОП ГРАВЦІВ</string>
+    <string name="leaderboard_empty_title">Ще немає результатів</string>
+    <string name="leaderboard_empty_desc">Грайте, щоб потрапити в топ!</string>
+    <string name="leaderboard_you"> (ти)</string>
+    <string name="leaderboard_player">Гравець</string>
+
+    <!-- Profile -->
+    <string name="profile_title">МІЙ ПРОФІЛЬ</string>
+    <string name="profile_experience">Досвід: %1$d / %2$d</string>
+    <string name="profile_levels">Рівнів</string>
+    <string name="profile_stars">Зірок</string>
+    <string name="profile_score">Рахунок</string>
+    <string name="profile_achievements">🏅 Досягнення</string>
+    <string name="profile_settings">⚙️ Налаштування</string>
+    <string name="profile_settings_hint">⚙️ Налаштування</string>
+
+    <!-- Game -->
+    <string name="game_pause">ПАУЗА</string>
+    <string name="game_resume">ПРОДОВЖИТИ ▶</string>
+    <string name="game_exit_menu">Вийти в меню</string>
+    <string name="game_won_title">ЗАВЕРШЕНО!</string>
+    <string name="game_won_desc">Рівень пройдено!</string>
+    <string name="game_score">Рахунок: %1$d</string>
+    <string name="game_moves_left">Ходів: %1$d</string>
+    <string name="game_next">ДАЛІ ▶</string>
+    <string name="game_menu">Меню</string>
+    <string name="game_over_title">ГРУ ЗАКІНЧЕНО</string>
+    <string name="game_over_desc">У вас закінчилися ходи</string>
+    <string name="game_retry">ПОВТОР 🔄</string>
+    <string name="game_cancel">Скасувати</string>
+    <string name="game_moves">Ходи\n%1$d</string>
+
+    <!-- Level Select -->
+    <string name="level_select_title">🗺️ РІВНІ</string>
+</resources>

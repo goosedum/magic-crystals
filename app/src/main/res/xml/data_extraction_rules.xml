@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- Back up preferences only -->
+        <include domain="sharedpref" path="magical_crystals_prefs.xml" />
+
+        <!-- Exclude database to prevent cheating -->
+        <exclude domain="database" path="magical_crystals.db" />
+        <exclude domain="database" path="magical_crystals.db-wal" />
+        <exclude domain="database" path="magical_crystals.db-shm" />
+        <exclude domain="database" path="magical_crystals.db-journal" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="magical_crystals_prefs.xml" />
+        <exclude domain="database" path="magical_crystals.db" />
+    </device-transfer>
+</data-extraction-rules>
